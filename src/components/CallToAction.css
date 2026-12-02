@@ -1,0 +1,83 @@
+.cta__banner {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(36px, 7vw, 88px);
+  color: #fff;
+  background: var(--cobalt);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+/* Two shapes borrowed from the hero illustration */
+.cta__banner::before,
+.cta__banner::after {
+  content: '';
+  position: absolute;
+  border: 1.5px solid var(--ink);
+  pointer-events: none;
+}
+
+.cta__banner::before {
+  top: -90px;
+  right: -60px;
+  width: 280px;
+  height: 280px;
+  background: var(--sun);
+  border-radius: 50%;
+}
+
+.cta__banner::after {
+  right: clamp(40px, 10vw, 140px);
+  bottom: -34px;
+  width: 200px;
+  height: 76px;
+  background: var(--coral);
+  border-radius: 999px;
+  transform: rotate(-12deg);
+}
+
+.cta__content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+}
+
+.cta__content h2 {
+  margin-bottom: 18px;
+  color: #fff;
+}
+
+.cta__content p {
+  max-width: 48ch;
+  font-size: 1.15rem;
+  color: #e4e8ff;
+}
+
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 34px;
+}
+
+@media (max-width: 640px) {
+  .cta__banner {
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .cta__banner::before {
+    width: 180px;
+    height: 180px;
+    top: -80px;
+    right: -70px;
+  }
+
+  .cta__banner::after {
+    display: none;
+  }
+
+  .cta__actions .btn {
+    flex: 1 1 100%;
+  }
+}

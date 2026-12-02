@@ -1,0 +1,102 @@
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 88px);
+}
+
+.about__media {
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+}
+
+.about-art {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Sheets fan out when the illustration is hovered */
+.about-art .sheet,
+.about-art .sticky,
+.about-art .pencil {
+  transition: transform 0.55s var(--ease);
+}
+
+.about-art .sheet,
+.about-art .sticky {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.about-art .sheet-a {
+  transform: rotate(-6deg);
+}
+
+.about-art .sheet-b {
+  transform: rotate(5deg);
+}
+
+.about-art .sticky {
+  transform: rotate(-8deg);
+}
+
+.about-art:hover .sheet-a {
+  transform: translate(-14px, -6px) rotate(-11deg);
+}
+
+.about-art:hover .sheet-b {
+  transform: translate(14px, 0) rotate(10deg);
+}
+
+.about-art:hover .sticky {
+  transform: translateY(-10px) rotate(-3deg);
+}
+
+.about__body h2 {
+  margin-bottom: 20px;
+}
+
+/* Read More: the extra copy grows open instead of jumping in */
+.about__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+
+.about__more[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.about__more-inner {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  color: var(--ink-soft);
+  max-width: 56ch;
+  transition: visibility 0s linear 0.45s;
+}
+
+.about__more[data-open='true'] .about__more-inner {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.about__more-inner p {
+  margin-top: 16px;
+}
+
+.about__body .btn {
+  margin-top: 28px;
+}
+
+@media (max-width: 860px) {
+  .about__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about__media {
+    max-width: 440px;
+  }
+}

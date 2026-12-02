@@ -1,0 +1,96 @@
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 28px;
+}
+
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 30px;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-md);
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.testimonial:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.testimonial blockquote {
+  flex: 1;
+  font-size: 1.08rem;
+  line-height: 1.6;
+}
+
+.testimonial figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  line-height: 1.35;
+}
+
+.testimonial figcaption strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.testimonial__role {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.testimonial .avatar {
+  flex: none;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+/* The featured quote spans both rows and uses the brand color */
+.testimonial--featured {
+  grid-row: span 2;
+  justify-content: space-between;
+  padding: clamp(30px, 4vw, 48px);
+  color: #fff;
+  background: var(--cobalt);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.testimonial--featured:hover {
+  box-shadow: 12px 12px 0 var(--ink);
+}
+
+.testimonial--featured blockquote {
+  flex: 0 1 auto;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+}
+
+.testimonial--featured .testimonial__role {
+  color: #dfe3ff;
+}
+
+@media (max-width: 860px) {
+  .testimonials__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .testimonial--featured {
+    grid-row: auto;
+  }
+}
+
+.stars {
+  display: flex;
+  gap: 4px;
+}
